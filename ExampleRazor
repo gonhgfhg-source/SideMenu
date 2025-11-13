@@ -1,0 +1,74 @@
+@using ExampleCore
+
+<div class="col-lg-3">
+    <div class="account_sidebar">
+        <div class="account_profile position-relative shadow_sm">
+            <div class="acprof_img">
+                <a href="#">
+                    <img loading="lazy" src="https://quasarcdn.azurewebsites.net/Assets/images/letras/@(model.usuario.inicial).png" alt="user">
+                </a>
+            </div>
+            <div class="acprof_cont ">
+                <p>Hola,</p>
+                <h4 class="ellipsis userName">@model.usuario.username</h4>
+            </div>
+            <div class="profile_hambarg d-lg-none d-block" @onclick="@MostrarOcultarMenu">
+                <i class="las la-bars"></i>
+            </div>
+        </div>
+        <div class="acprof_wrap shadow_sm @classMenu">
+            <!-- account link wrap  -->
+            <div class="acprof_links">
+                <a class="@(itemActivo == "INDEX" ? "active" : "")">
+                    <h4 class="acprof_link_title">
+                        <i class="bi bi-grid-fill" style="top:-5px;cursor:pointer" @onclick="@(e => model.NavigateTo("/Index"))"></i>
+                        <label @onclick="@(e => model.NavigateTo("/Index"))" style="cursor:pointer">@model.gbl_app.traductor.traduce("Mis Servicios y Garantías", model.codIdioma, this)</label>
+                    </h4>
+                </a>
+            </div>
+            <div class="acprof_links">
+                <a class="@(itemActivo == "CAMBIAR_PASSWORD" ? "active" : "")">
+                    <h4 class="acprof_link_title">
+                        <i class="las la-user-lock" @onclick="@(e => model.NavigateTo("/ChangePassword"))" style="cursor:pointer"></i>
+                        <label @onclick="@(e => model.NavigateTo("/ChangePassword"))" style="cursor:pointer">@model.gbl_app.traductor.traduce("Cambiar contraseña", model.codIdioma, this)</label>
+                    </h4>
+                </a>
+            </div>
+            <div class="acprof_links border-0">
+                <form method="post" action="Identity/Account/LogOut">
+                    <button id="logout" type="submit" class="btn-Salir">                    
+                        <h4 class="acprof_link_title">
+                            <i class="las la-power-off"></i>
+                            @model.gbl_app.traductor.traduce("Salir", model.codIdioma, this)
+                        </h4>
+                    </button>
+                </form>
+            </div>
+        </div>
+       
+       
+    </div>
+</div>
+
+
+@code {
+    [Parameter] public string itemActivo { get; set; }
+    [Parameter] public BaseModelCustomerPortalMediaMarkt model { get; set; }
+    public string classMenu { get; set; }
+
+    public async Task MostrarOcultarMenu()
+    {
+        if (classMenu == "active")
+        {
+            classMenu = "";
+            StateHasChanged();
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(classMenu) == true)
+        {
+            classMenu = "active";
+            StateHasChanged();
+            return;
+        }
+    }
+}
